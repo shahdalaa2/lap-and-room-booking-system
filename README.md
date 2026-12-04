@@ -19,8 +19,8 @@ Here is what still needs to be done by the team:
 ## How to Install and Run
 1. Download the project and open the folder:
    ```
- git clone [https://github.com/shahdalaa2/lap-and-room-booking-system.git](https://github.com/shahdalaa2/lap-and-room-booking-system.git)
-   ```
+     git clone [https://github.com/shahdalaa2/lap-and-room-booking-system.git](https://github.com/shahdalaa2/lap-and-room-booking-system.git)
+```
 ```
 2. Install the required libraries:
 ```
