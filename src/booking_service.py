@@ -81,6 +81,9 @@ class BookingService:
         duration: int,
         purpose: str = "Study / Project",
     ) -> Booking:
+        if role not in ("Student", "TA", "Lab Admin"):
+            raise ValueError("Unknown role")
+
         if not any(r.id == resource_id for r in self.resources):
             raise ValueError("Resource not found.")
 

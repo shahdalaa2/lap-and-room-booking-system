@@ -173,6 +173,22 @@ def test_my_bookings_skips_past_ones_and_sorts_by_time(service):
     assert [b["date"] for b in mine] == [DATE, "2026-12-12"]
 
 
+@pytest.mark.parametrize("invalid_role", ["student", "Guest", "Admin", "", "Lecturer"])
+def test_create_booking_rejects_unknown_role(service, invalid_role):
+    with pytest.raises(ValueError, match="Unknown role"):
+        service.create_booking("R1", "Sara", invalid_role, "2026-12-10", 9, 1)
+
+
+def test_create_booking_accepts_valid_roles(service):
+    b1 = service.create_booking("R1", "Sara", "Student", "2026-12-10", 9, 1)
+    b2 = service.create_booking("R1", "Omar", "TA", "2026-12-10", 10, 1)
+    b3 = service.create_booking("R1", "Mona", "Lab Admin", "2026-12-10", 11, 1)
+
+    assert b1.role == "Student"
+    assert b2.role == "TA"
+    assert b3.role == "Lab Admin"
+
+
 def test_daily_limit_treats_different_name_cases_as_same_user(service):
     service.create_booking("R1", "Ali", "Student", DATE, 9, 2)
 
