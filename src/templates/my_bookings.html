@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My bookings</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>My bookings</h1>
+      <a href="/">Back to booking</a>
+    </div>
+  </header>
+  <main>
+    <section>
+      <form id="search" class="row">
+        <label>Name <input id="user_name" required></label>
+        <button type="submit">Show my bookings</button>
+      </form>
+      <p id="message" role="status"></p>
+    </section>
+    <section>
+      <h2>Upcoming</h2>
+      <div class="scroll"><table>
+        <thead><tr><th>Date</th><th>Time</th><th>Resource</th><th>Purpose</th><th></th></tr></thead>
+        <tbody id="bookings"></tbody>
+      </table></div>
+    </section>
+  </main>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const names = {};
+    const hour = (h) => String(h).padStart(2, "0") + ":00";
+    let shownName = "";
+
+    function showMessage(text, ok) {
+      $("message").textContent = text;
+      $("message").className = ok ? "ok" : "error";
+    }
+
+    async function api(url, options) {
+      try {
+        const res = await fetch(url, options);
+        const body = await res.json();
+        if (!res.ok) {
+          showMessage(body.message || "Request failed.", false);
+          return null;
+        }
+        return body;
+      } catch (e) {
+        showMessage("Could not reach the server.", false);
+        return null;
+      }
+    }
+
+    // textContent (not innerHTML) so names and purposes are never run as HTML.
+    function row(values) {
+      const tr = document.createElement("tr");
+      for (const value of values) tr.insertCell().textContent = value;
+      return tr;
+    }
+
+    async function load() {
+      const items = await api("/api/my-bookings?" + new URLSearchParams({ user_name: shownName }));
+      if (!items) return;
+      const rows = items.map((b) => {
+        const tr = row([
+          b.date,
+          hour(b.start_hour) + " - " + hour(b.start_hour + b.duration),
+          names[b.resource_id] || b.resource_id,
+          b.purpose,
+        ]);
+        const button = document.createElement("button");
+        button.className = "ghost";
+        button.textContent = "Cancel";
+        button.onclick = () => cancel(b);
+        tr.insertCell().appendChild(button);
+        return tr;
+      });
+      if (!rows.length) rows.push(row(["No upcoming bookings."]));
+      $("bookings").replaceChildren(...rows);
+    }
+
+    async function cancel(b) {
+      if (!confirm("Cancel this booking?")) return;
+      const query = new URLSearchParams({ user_name: shownName, role: b.role });
+      if (await api(`/api/bookings/${b.id}?${query}`, { method: "DELETE" })) {
+        showMessage("Booking cancelled.", true);
+        load();
+      }
+    }
+
+    $("search").onsubmit = (event) => {
+      event.preventDefault();
+      shownName = $("user_name").value.trim();
+      localStorage.setItem("user_name", shownName);
+      showMessage("", true);
+      load();
+    };
+
+    (async () => {
+      for (const r of (await api("/api/resources")) || []) names[r.id] = r.name;
+      $("user_name").value = localStorage.getItem("user_name") || "";
+      if ($("user_name").value.trim()) $("search").requestSubmit();
+    })();
+  </script>
+</body>
+</html>

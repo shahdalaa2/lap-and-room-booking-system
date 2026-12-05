@@ -4,71 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lab &amp; Room Booking System</title>
-  <style>
-    :root { --ink: #182230; --muted: #5d6b7e; --line: #e4e8ef; --brand: #3447c4;
-            --free: #d8f3e0; --booked: #e5604d; --blocked: #8b95a5; }
-    * { box-sizing: border-box; }
-    body { font-family: system-ui, "Segoe UI", sans-serif; margin: 0; background: #f3f5fa; color: var(--ink); }
-    header { background: linear-gradient(120deg, #1f2a78, #4a5fe0); color: #fff; padding: 28px 20px; }
-    header > div { max-width: 1060px; margin: 0 auto; }
-    h1 { margin: 0; font-size: 1.6rem; }
-    header p { margin: 6px 0 0; opacity: .85; }
-    h2 { font-size: 1.1rem; margin: 0 0 12px; }
-    main { max-width: 1100px; margin: 0 auto; padding: 20px; display: grid; gap: 18px;
-           grid-template-columns: minmax(0, 1fr); }
-    section { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
-    .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
-    .between { justify-content: space-between; align-items: center; margin-bottom: 14px; }
-    .between h2 { margin: 0; }
-    label { display: flex; flex-direction: column; gap: 5px; font-size: .8rem; font-weight: 600; color: var(--muted); }
-    input, select { font: inherit; color: var(--ink); background: #fff; padding: 8px 10px;
-                    border: 1px solid #cdd4e0; border-radius: 8px; min-width: 130px; }
-    #block-option input { min-width: 0; width: 22px; height: 22px; }
-    #block-option[hidden] { display: none; }
-    button { font: inherit; font-weight: 600; background: var(--brand); color: #fff; border: 0;
-             border-radius: 8px; padding: 9px 16px; cursor: pointer; }
-    button:hover { filter: brightness(1.12); }
-    button.ghost { background: #fff; color: var(--booked); border: 1px solid #f0c3bc; padding: 5px 12px; }
-    :focus-visible { outline: 3px solid #93a2f5; outline-offset: 2px; }
-    .cards { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
-    .card { border: 1px solid var(--line); border-radius: 12px; padding: 16px;
-            display: flex; flex-direction: column; gap: 6px; }
-    .card h3 { margin: 0; font-size: 1rem; }
-    .card p { margin: 0; font-size: .85rem; color: var(--muted); }
-    .card button { margin-top: auto; }
-    .tag { align-self: flex-start; font-size: .72rem; font-weight: 700; color: var(--brand);
-           background: #eaedfd; border-radius: 99px; padding: 3px 10px; }
-    .scroll { overflow-x: auto; }
-    .timeline { display: grid; gap: 4px; min-width: 720px;
-                grid-template-columns: 190px repeat(12, minmax(40px, 1fr)); }
-    .timeline .head { font-size: .72rem; color: var(--muted); text-align: center; }
-    .timeline .name { font-size: .82rem; font-weight: 600; align-self: center; }
-    .slot { height: 32px; min-width: 0; padding: 0; border-radius: 6px; }
-    .slot.free { background: var(--free); }
-    .slot.booked { background: var(--booked); cursor: default; }
-    .slot.blocked { background: var(--blocked); cursor: default; }
-    .legend { display: flex; gap: 14px; font-size: .8rem; color: var(--muted); }
-    .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 5px; }
-    table { width: 100%; border-collapse: collapse; font-size: .9rem; }
-    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); }
-    th { font-size: .78rem; color: var(--muted); }
-    #message { margin: 14px 0 0; padding: 10px 14px; border-radius: 8px; font-weight: 600; }
-    #message:empty { display: none; }
-    .ok { background: #e2f5e8; color: #166534; }
-    .error { background: #fdeae7; color: #a1261b; }
-    @media (max-width: 600px) {
-      main { padding: 12px; }
-      section { padding: 14px; }
-      .row > label, .row > button, input, select { width: 100%; }
-      .timeline { grid-template-columns: 130px repeat(12, 40px); }
-    }
-  </style>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
   <header>
     <div>
       <h1>Lab &amp; Room Booking System</h1>
       <p>Book project rooms, lab PCs and hardware kits. Students get 2 hours a day.</p>
+      <a href="/my-bookings">My bookings</a>
     </div>
   </header>
   <main>
@@ -292,6 +235,9 @@
         showBookings();
       }
     };
+
+    $("user_name").value = localStorage.getItem("user_name") || "";
+    $("user_name").oninput = () => localStorage.setItem("user_name", $("user_name").value);
 
     $("role").onchange = () => {
       const isAdmin = $("role").value === "Lab Admin";

@@ -148,6 +148,11 @@ class BookingService:
                 return True
         raise ValueError("Booking not found.")
 
+    def list_user_bookings(self, user_name: str, from_date: str) -> List[Dict]:
+        mine = [b for b in self.bookings if b.user_name == user_name and b.date >= from_date]
+        mine.sort(key=lambda b: (b.date, b.start_hour))
+        return [asdict(b) for b in mine]
+
     def list_bookings(self, date: Optional[str] = None) -> List[Dict]:
         result = self.bookings
         if date:

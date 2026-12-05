@@ -1,4 +1,5 @@
 import os
+from datetime import date as today_date
 
 from flask import Flask, render_template, request, jsonify
 from booking_service import BookingService
@@ -13,6 +14,19 @@ service.block_slot("PC1", "Dr. Cherry (Admin)", "Lab Admin", "2026-12-04", 12, 2
 @app.route("/")
 def index():
     return render_template("index.html")
+
+
+@app.route("/my-bookings")
+def my_bookings_page():
+    return render_template("my_bookings.html")
+
+
+@app.route("/api/my-bookings", methods=["GET"])
+def get_my_bookings():
+    user_name = request.args.get("user_name", "").strip()
+    if not user_name:
+        return jsonify({"status": "error", "message": "Name is required."}), 400
+    return jsonify(service.list_user_bookings(user_name, today_date.today().isoformat()))
 
 
 @app.route("/api/resources", methods=["GET"])
