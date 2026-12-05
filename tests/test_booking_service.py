@@ -208,3 +208,17 @@ def test_my_bookings_matches_different_name_cases(service):
     mine = service.list_user_bookings("ali ", from_date=DATE)
 
     assert len(mine) == 1
+
+
+def test_block_slot_rejects_short_duration_and_outside_operating_hours(service):
+    with pytest.raises(ValueError):
+        service.block_slot("R1", "Admin", "Lab Admin", DATE, 10, 0)
+
+    with pytest.raises(ValueError):
+        service.block_slot("R1", "Admin", "Lab Admin", DATE, 7, 1)
+
+    with pytest.raises(ValueError):
+        service.block_slot("R1", "Admin", "Lab Admin", DATE, 19, 2)
+
+    blocked = service.block_slot("R1", "Admin", "Lab Admin", DATE, 9, 3)
+    assert blocked is not None
