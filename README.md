@@ -33,6 +33,8 @@ docker build -t booking-system .
 docker run -p 5000:5000 booking-system
 ```
 
-## What Is Still Left for the Team
-- **Agile & Jira:** every member has merged pull requests and tests, rotate PO and SM at the start of Sprint 3, keep Jira up to date (at least 15 stories with points and acceptance criteria, 5 Sprints with goals/reviews/retros, burndown or velocity), and add the instructor and TA to GitHub and Jira.
-- **Feedback, release & demo:** add feedback from at least 3 real users in `feedback.md`, update the backlog/app, add tag `v1.0`, and prepare the demo (10 minutes + 5 minutes Q&A) and peer evaluation forms.
+## Team Documents
+- [Remaining tasks](docs/project/remaining-tasks.md)
+- [Product backlog](docs/project/backlog.md)
+- [Demo plan](docs/project/demo-script.md)
+- [User feedback](feedback.md)
