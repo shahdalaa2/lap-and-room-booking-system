@@ -172,6 +172,7 @@ def test_my_bookings_skips_past_ones_and_sorts_by_time(service):
     mine = service.list_user_bookings("Ali", from_date=DATE)
     assert [b["date"] for b in mine] == [DATE, "2026-12-12"]
 
+
 def test_daily_limit_treats_different_name_cases_as_same_user(service):
     service.create_booking("R1", "Ali", "Student", DATE, 9, 2)
 

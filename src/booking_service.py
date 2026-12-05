@@ -25,6 +25,9 @@ class Booking:
 
 
 class BookingService:
+    @staticmethod
+    def _normalize_user_name(user_name: str) -> str:
+        return user_name.strip().casefold()
     MAX_STUDENT_HOURS_PER_DAY = 2
 
     def __init__(self):
@@ -60,7 +63,12 @@ class BookingService:
         return sum(
             b.duration
             for b in self.bookings
-            if b.user_name == user_name and b.date == date and not b.is_blocked
+            if (
+                self._normalize_user_name(b.user_name)
+                == self._normalize_user_name(user_name)
+                and b.date == date
+                and not b.is_blocked
+            )
         )
 
     def create_booking(
@@ -142,14 +150,22 @@ class BookingService:
     def cancel_booking(self, booking_id: int, user_name: str, role: str) -> bool:
         for i, b in enumerate(self.bookings):
             if b.id == booking_id:
-                if role != "Lab Admin" and b.user_name != user_name:
+                if (
+                    role != "Lab Admin"
+                    and self._normalize_user_name(b.user_name)
+                    != self._normalize_user_name(user_name)
+                ):
                     raise PermissionError("You can only cancel your own bookings.")
                 self.bookings.pop(i)
                 return True
         raise ValueError("Booking not found.")
 
     def list_user_bookings(self, user_name: str, from_date: str) -> List[Dict]:
-        mine = [b for b in self.bookings if b.user_name == user_name and b.date >= from_date]
+        mine = [
+            b for b in self.bookings
+            if self._normalize_user_name(b.user_name) == self._normalize_user_name(user_name)
+            and b.date >= from_date
+        ]
         mine.sort(key=lambda b: (b.date, b.start_hour))
         return [asdict(b) for b in mine]
 
