@@ -18,7 +18,7 @@ Suggested points and sprint plan. Status reflects the code, not the team's sprin
 | US12 | Log in | 8 | 4 | To Do |
 | US13 | Keep bookings after restart | 5 | 5 | To Do |
 | US14 | My bookings | 3 | 5 | To Do |
-| US15 | Show free slots | 3 | 5 | To Do |
+| US15 | Show free slots | 3 | 5 | Done |
 
 ## US01 - Browse resources
 As a student, I want to see all rooms, lab PCs and hardware kits so that I know what I can book.
@@ -155,7 +155,7 @@ Acceptance criteria:
 ## US15 - Show free slots
 As a student, I want to see the free hours of a resource so that I do not have to guess.
 
-Points: 3 | Sprint: 5 | Status: To Do
+Points: 3 | Sprint: 5 | Status: Done
 
 Acceptance criteria:
 - For a chosen resource and date, each hour shows free, booked or blocked

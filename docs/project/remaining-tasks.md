@@ -19,5 +19,5 @@
 - [ ] Peer evaluation forms
 
 ## Open stories (see `backlog.md`)
-US11 reject past dates, US12 log in, US13 save bookings, US14 my bookings, US15 show free slots.
+US11 reject past dates, US12 log in, US13 save bookings, US14 my bookings.
 Each member can take one on their own branch, with tests, and open a pull request.

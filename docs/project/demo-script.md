@@ -14,7 +14,7 @@ Everyone must speak. Put a name next to each part.
 ## Live demo steps
 Start the app with `python src/app.py` and pick a future date.
 
-1. Browse resources and filter by "Room".
+1. Browse resources, filter by "Room", and show the availability grid (click a green slot to book it).
 2. As a Student, book Project Room A101 at 10:00 for 1 hour.
 3. Book the same slot again: rejected (time conflict).
 4. Book 2 more hours as the same student: rejected (daily limit).
