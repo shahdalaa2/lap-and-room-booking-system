@@ -33,8 +33,10 @@ class BookingService:
             Resource("R2", "Project Room A102", "Room", "Building A - Floor 1", "Whiteboard, 4 Seats"),
             Resource("PC1", "Embedded Lab PC #04", "Lab PC", "Lab 302", "i7, 32GB RAM, MATLAB, Vivado"),
             Resource("PC2", "AI & Vision Workstation #01", "Lab PC", "Lab 305", "RTX 4070, CUDA, Python"),
-            Resource("K1", "Arduino Uno R4 Kit #03", "Hardware Kit", "Electronics Store", "Sensors, Breadboard, Jumper Wires"),
-            Resource("K2", "Raspberry Pi 5 Dev Kit #01", "Hardware Kit", "Electronics Store", "8GB RAM, Camera Module, Power Supply"),
+            Resource("K1", "Arduino Uno R4 Kit #03", "Hardware Kit", "Electronics Store",
+                     "Sensors, Breadboard, Jumper Wires"),
+            Resource("K2", "Raspberry Pi 5 Dev Kit #01", "Hardware Kit", "Electronics Store",
+                     "8GB RAM, Camera Module, Power Supply"),
         ]
         self.bookings: List[Booking] = []
         self._next_id = 1
