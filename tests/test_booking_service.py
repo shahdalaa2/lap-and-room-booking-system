@@ -188,7 +188,7 @@ def test_create_booking_accepts_valid_roles(service):
     assert b2.role == "TA"
     assert b3.role == "Lab Admin"
 
-    
+
 def test_daily_limit_treats_different_name_cases_as_same_user(service):
     service.create_booking("R1", "Ali", "Student", DATE, 9, 2)
 
