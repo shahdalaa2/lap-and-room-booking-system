@@ -154,3 +154,20 @@ def test_cancelled_slot_can_be_booked_again(service):
     service.cancel_booking(booking.id, "Ali", "Student")
     service.create_booking("R1", "Mona", "Student", DATE, 10, 1)
     assert len(service.list_bookings(DATE)) == 1
+
+
+# --- My bookings (US14) ---
+
+def test_user_sees_only_their_own_bookings(service):
+    service.create_booking("R1", "Ali", "Student", DATE, 10, 1)
+    service.create_booking("R2", "Mona", "Student", DATE, 10, 1)
+    mine = service.list_user_bookings("Ali", from_date=DATE)
+    assert [b["user_name"] for b in mine] == ["Ali"]
+
+
+def test_my_bookings_skips_past_ones_and_sorts_by_time(service):
+    service.create_booking("R1", "Ali", "Student", "2026-12-12", 9, 1)
+    service.create_booking("R1", "Ali", "Student", "2026-12-01", 9, 1)
+    service.create_booking("R1", "Ali", "Student", DATE, 14, 1)
+    mine = service.list_user_bookings("Ali", from_date=DATE)
+    assert [b["date"] for b in mine] == [DATE, "2026-12-12"]

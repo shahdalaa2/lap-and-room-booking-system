@@ -69,3 +69,22 @@ def test_home_page_loads(client):
     res = client.get("/")
     assert res.status_code == 200
     assert b"Lab &amp; Room Booking System" in res.data
+
+
+def test_my_bookings_api_returns_only_that_user(client):
+    future = "2099-01-01"
+    client.post("/api/bookings", json=booking_payload(date=future))
+    client.post("/api/bookings", json=booking_payload(date=future, user_name="Mona", resource_id="R2"))
+    res = client.get("/api/my-bookings", query_string={"user_name": "Ali"})
+    assert res.status_code == 200
+    assert [b["user_name"] for b in res.get_json()] == ["Ali"]
+
+
+def test_my_bookings_api_requires_a_name(client):
+    assert client.get("/api/my-bookings").status_code == 400
+
+
+def test_my_bookings_page_loads(client):
+    res = client.get("/my-bookings")
+    assert res.status_code == 200
+    assert b"My bookings" in res.data
