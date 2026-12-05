@@ -171,3 +171,23 @@ def test_my_bookings_skips_past_ones_and_sorts_by_time(service):
     service.create_booking("R1", "Ali", "Student", DATE, 14, 1)
     mine = service.list_user_bookings("Ali", from_date=DATE)
     assert [b["date"] for b in mine] == [DATE, "2026-12-12"]
+
+def test_daily_limit_treats_different_name_cases_as_same_user(service):
+    service.create_booking("R1", "Ali", "Student", DATE, 9, 2)
+
+    with pytest.raises(ValueError, match="Daily limit"):
+        service.create_booking("R2", "ali ", "Student", DATE, 14, 1)
+
+
+def test_student_can_cancel_booking_with_different_name_case(service):
+    booking = service.create_booking("R1", "Ali", "Student", DATE, 10, 1)
+
+    assert service.cancel_booking(booking.id, "ali ", "Student") is True
+
+
+def test_my_bookings_matches_different_name_cases(service):
+    service.create_booking("R1", "Ali", "Student", DATE, 10, 1)
+
+    mine = service.list_user_bookings("ali ", from_date=DATE)
+
+    assert len(mine) == 1
