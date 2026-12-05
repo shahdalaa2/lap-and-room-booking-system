@@ -1,16 +1,32 @@
+import os
+from datetime import date as today_date
+
 from flask import Flask, render_template, request, jsonify
 from booking_service import BookingService
 
 app = Flask(__name__)
 service = BookingService()
 
-service.create_booking("R1", "Shahd Alaa", "Student", "2026-12-04", 9, 1, "Agile Sprint Planning")
-service.block_slot("PC1", "Dr. Cherry (Admin)", "Lab Admin", "2026-12-04", 12, 2, "SET 312 Lab Lecture")
+service.create_booking("R1", "Test Student", "Student", "2026-12-04", 9, 1, "Agile Sprint Planning")
+service.block_slot("PC1", "Test Admin", "Lab Admin", "2026-12-04", 12, 2, "SET 312 Lab Lecture")
 
 
 @app.route("/")
 def index():
     return render_template("index.html")
+
+
+@app.route("/my-bookings")
+def my_bookings_page():
+    return render_template("my_bookings.html")
+
+
+@app.route("/api/my-bookings", methods=["GET"])
+def get_my_bookings():
+    user_name = request.args.get("user_name", "").strip()
+    if not user_name:
+        return jsonify({"status": "error", "message": "Name is required."}), 400
+    return jsonify(service.list_user_bookings(user_name, today_date.today().isoformat()))
 
 
 @app.route("/api/resources", methods=["GET"])
@@ -66,4 +82,4 @@ def cancel_booking(booking_id):
 
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000, debug=True)
+    app.run(host="127.0.0.1", port=5000, debug=os.getenv("FLASK_DEBUG") == "1")

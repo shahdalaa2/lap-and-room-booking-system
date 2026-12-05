@@ -33,8 +33,10 @@ class BookingService:
             Resource("R2", "Project Room A102", "Room", "Building A - Floor 1", "Whiteboard, 4 Seats"),
             Resource("PC1", "Embedded Lab PC #04", "Lab PC", "Lab 302", "i7, 32GB RAM, MATLAB, Vivado"),
             Resource("PC2", "AI & Vision Workstation #01", "Lab PC", "Lab 305", "RTX 4070, CUDA, Python"),
-            Resource("K1", "Arduino Uno R4 Kit #03", "Hardware Kit", "Electronics Store", "Sensors, Breadboard, Jumper Wires"),
-            Resource("K2", "Raspberry Pi 5 Dev Kit #01", "Hardware Kit", "Electronics Store", "8GB RAM, Camera Module, Power Supply"),
+            Resource("K1", "Arduino Uno R4 Kit #03", "Hardware Kit", "Electronics Store",
+                     "Sensors, Breadboard, Jumper Wires"),
+            Resource("K2", "Raspberry Pi 5 Dev Kit #01", "Hardware Kit", "Electronics Store",
+                     "8GB RAM, Camera Module, Power Supply"),
         ]
         self.bookings: List[Booking] = []
         self._next_id = 1
@@ -145,6 +147,11 @@ class BookingService:
                 self.bookings.pop(i)
                 return True
         raise ValueError("Booking not found.")
+
+    def list_user_bookings(self, user_name: str, from_date: str) -> List[Dict]:
+        mine = [b for b in self.bookings if b.user_name == user_name and b.date >= from_date]
+        mine.sort(key=lambda b: (b.date, b.start_hour))
+        return [asdict(b) for b in mine]
 
     def list_bookings(self, date: Optional[str] = None) -> List[Dict]:
         result = self.bookings

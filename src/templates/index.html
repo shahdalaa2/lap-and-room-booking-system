@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab &amp; Room Booking System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Lab &amp; Room Booking System</h1>
+      <p>Book project rooms, lab PCs and hardware kits. Students get 2 hours a day.</p>
+      <a href="/my-bookings">My bookings</a>
+    </div>
+  </header>
+  <main>
+    <section>
+      <h2>Who are you?</h2>
+      <div class="row">
+        <label>Name <input id="user_name" placeholder="Your name" required></label>
+        <label>Role
+          <select id="role">
+            <option>Student</option>
+            <option>TA</option>
+            <option>Lab Admin</option>
+          </select>
+        </label>
+        <label>Date <input id="date" type="date" required></label>
+      </div>
+    </section>
+
+    <section>
+      <div class="row between">
+        <h2>Resources</h2>
+        <label>Category
+          <select id="category">
+            <option>All</option>
+            <option>Room</option>
+            <option>Lab PC</option>
+            <option>Hardware Kit</option>
+          </select>
+        </label>
+      </div>
+      <div id="resources" class="cards"></div>
+    </section>
+
+    <section>
+      <div class="row between">
+        <h2>Availability (08:00 - 20:00)</h2>
+        <div class="legend">
+          <span><i style="background: var(--free)"></i>Free</span>
+          <span><i style="background: var(--booked)"></i>Booked</span>
+          <span><i style="background: var(--blocked)"></i>Blocked</span>
+        </div>
+      </div>
+      <div class="scroll"><div id="timeline" class="timeline"></div></div>
+    </section>
+
+    <section>
+      <h2>New booking</h2>
+      <form id="booking-form" class="row">
+        <label>Resource <select id="resource_id"></select></label>
+        <label>Start <select id="start_hour"></select></label>
+        <label>Hours
+          <select id="duration"><option>1</option><option>2</option></select>
+        </label>
+        <label>Purpose <input id="purpose" placeholder="Study session"></label>
+        <label id="block-option" hidden>Block slot <input id="is_blocked" type="checkbox"></label>
+        <button type="submit">Confirm</button>
+      </form>
+      <p id="message" role="status"></p>
+    </section>
+
+    <section>
+      <h2>Schedule for the selected date</h2>
+      <div class="scroll"><table>
+        <thead><tr><th>Time</th><th>Resource</th><th>Booked by</th><th>Purpose</th><th></th></tr></thead>
+        <tbody id="bookings"></tbody>
+      </table></div>
+    </section>
+  </main>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const names = {};
+    const hour = (h) => String(h).padStart(2, "0") + ":00";
+
+    function showMessage(text, ok) {
+      $("message").textContent = text;
+      $("message").className = ok ? "ok" : "error";
+    }
+
+    // textContent (not innerHTML) so names and purposes are never run as HTML.
+    function row(values) {
+      const tr = document.createElement("tr");
+      for (const value of values) {
+        const td = document.createElement("td");
+        td.textContent = value;
+        tr.appendChild(td);
+      }
+      return tr;
+    }
+
+    async function api(url, options) {
+      try {
+        const res = await fetch(url, options);
+        const body = await res.json();
+        if (!res.ok) {
+          showMessage(body.message || "Request failed.", false);
+          return null;
+        }
+        return body;
+      } catch (e) {
+        showMessage("Could not reach the server.", false);
+        return null;
+      }
+    }
+
+    function el(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text !== undefined) node.textContent = text;
+      return node;
+    }
+
+    // Pre-fills the booking form and brings it into view.
+    function pick(resourceId, startHour) {
+      $("resource_id").value = resourceId;
+      if (startHour !== undefined) $("start_hour").value = startHour;
+      $("booking-form").scrollIntoView({ behavior: "smooth", block: "center" });
+      $("purpose").focus({ preventScroll: true });
+    }
+
+    async function loadResources() {
+      const all = await api("/api/resources");
+      if (!all) return;
+      for (const r of all) {
+        names[r.id] = r.name;
+        $("resource_id").add(new Option(r.name, r.id));
+      }
+    }
+
+    async function showCatalogue() {
+      const query = new URLSearchParams({ category: $("category").value });
+      const items = await api("/api/resources?" + query);
+      if (!items) return;
+      $("resources").replaceChildren(...items.map((r) => {
+        const card = el("article", "card");
+        const button = el("button", "", "Book");
+        button.onclick = () => pick(r.id);
+        card.append(el("span", "tag", r.category), el("h3", "", r.name),
+                    el("p", "", r.location), el("p", "", r.specs), button);
+        return card;
+      }));
+    }
+
+    function drawTimeline(items) {
+      const cells = [el("div")];
+      for (let h = 8; h < 20; h++) cells.push(el("div", "head", hour(h)));
+      for (const [id, name] of Object.entries(names)) {
+        cells.push(el("div", "name", name));
+        for (let h = 8; h < 20; h++) {
+          const b = items.find((x) =>
+            x.resource_id === id && h >= x.start_hour && h < x.start_hour + x.duration);
+          const state = !b ? "free" : b.is_blocked ? "blocked" : "booked";
+          const slot = el("button", "slot " + state);
+          slot.type = "button";
+          slot.title = `${name}, ${hour(h)}: ${state}` + (b ? ` (${b.user_name})` : "");
+          slot.setAttribute("aria-label", slot.title);
+          if (b) slot.disabled = true;
+          else slot.onclick = () => pick(id, h);
+          cells.push(slot);
+        }
+      }
+      $("timeline").replaceChildren(...cells);
+    }
+
+    async function showBookings() {
+      const query = new URLSearchParams({ date: $("date").value });
+      const items = await api("/api/bookings?" + query);
+      if (!items) return;
+      items.sort((a, b) => a.start_hour - b.start_hour);
+      drawTimeline(items);
+      const rows = items.map((b) => {
+        const tr = row([
+          hour(b.start_hour) + " - " + hour(b.start_hour + b.duration),
+          names[b.resource_id] || b.resource_id,
+          b.user_name + (b.is_blocked ? " (blocked)" : ""),
+          b.purpose,
+        ]);
+        const button = el("button", "ghost", "Cancel");
+        button.onclick = () => cancelBooking(b.id);
+        tr.insertCell().appendChild(button);
+        return tr;
+      });
+      if (!rows.length) rows.push(row(["No bookings on this date."]));
+      $("bookings").replaceChildren(...rows);
+    }
+
+    async function cancelBooking(id) {
+      if (!$("user_name").reportValidity()) return;
+      if (!confirm("Cancel this booking?")) return;
+      const query = new URLSearchParams({
+        user_name: $("user_name").value.trim(),
+        role: $("role").value,
+      });
+      if (await api(`/api/bookings/${id}?${query}`, { method: "DELETE" })) {
+        showMessage("Booking cancelled.", true);
+        showBookings();
+      }
+    }
+
+    $("booking-form").onsubmit = async (event) => {
+      event.preventDefault();
+      if (!$("user_name").reportValidity() || !$("date").reportValidity()) return;
+      const data = {
+        resource_id: $("resource_id").value,
+        user_name: $("user_name").value.trim(),
+        role: $("role").value,
+        date: $("date").value,
+        start_hour: Number($("start_hour").value),
+        duration: Number($("duration").value),
+        is_blocked: $("is_blocked").checked,
+      };
+      const purpose = $("purpose").value.trim();
+      if (purpose) data.purpose = purpose;
+      const result = await api("/api/bookings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+      if (result) {
+        showMessage(data.is_blocked ? "Slot blocked." : "Booking confirmed.", true);
+        showBookings();
+      }
+    };
+
+    $("user_name").value = localStorage.getItem("user_name") || "";
+    $("user_name").oninput = () => localStorage.setItem("user_name", $("user_name").value);
+
+    $("role").onchange = () => {
+      const isAdmin = $("role").value === "Lab Admin";
+      $("block-option").hidden = !isAdmin;
+      if (!isAdmin) $("is_blocked").checked = false;
+    };
+    $("category").onchange = showCatalogue;
+    $("date").onchange = showBookings;
+
+    for (let h = 8; h < 20; h++) $("start_hour").add(new Option(hour(h), h));
+    const now = new Date();
+    now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+    $("date").value = now.toISOString().slice(0, 10);
+
+    loadResources().then(() => {
+      showCatalogue();
+      showBookings();
+    });
+  </script>
+</body>
+</html>
