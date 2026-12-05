@@ -125,6 +125,10 @@ class BookingService:
     ) -> Booking:
         if role != "Lab Admin":
             raise PermissionError("Only Lab Admin can block time slots.")
+        if duration < 1:
+            raise ValueError("Duration must be at least 1 hour.")
+        if start_hour < 8 or (start_hour + duration) > 20:
+            raise ValueError("Slot must be within operating hours 08:00-20:00.")
 
         if not any(r.id == resource_id for r in self.resources):
             raise ValueError("Resource not found.")
