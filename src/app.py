@@ -7,8 +7,8 @@ from booking_service import BookingService
 app = Flask(__name__)
 service = BookingService()
 
-service.create_booking("R1", "Shahd Alaa", "Student", "2026-12-04", 9, 1, "Agile Sprint Planning")
-service.block_slot("PC1", "Dr. Cherry (Admin)", "Lab Admin", "2026-12-04", 12, 2, "SET 312 Lab Lecture")
+service.create_booking("R1", "Test Student", "Student", "2026-12-04", 9, 1, "Agile Sprint Planning")
+service.block_slot("PC1", "Test Admin", "Lab Admin", "2026-12-04", 12, 2, "SET 312 Lab Lecture")
 
 
 @app.route("/")
