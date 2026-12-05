@@ -18,7 +18,7 @@ python src/app.py
 ```
 The app runs on http://127.0.0.1:5000
 
-The web page is `src/templates/index.html`.
+Pages: `/` (book and see availability) and `/my-bookings`.
 
 ## Test
 ```
@@ -36,5 +36,6 @@ docker run -p 5000:5000 booking-system
 ## Team Documents
 - [Remaining tasks](docs/project/remaining-tasks.md)
 - [Product backlog](docs/project/backlog.md)
+- [Team code tasks](docs/project/team-tasks.md)
 - [Demo plan](docs/project/demo-script.md)
-- [User feedback](feedback.md)
+- [User feedback](docs/project/feedback.md)

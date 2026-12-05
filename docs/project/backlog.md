@@ -1,6 +1,6 @@
 # Product Backlog
 
-Suggested points and sprint plan. Status reflects the code, not the team's sprint history.
+Suggested points and sprint plan (Sprint 0 is setup, so stories start in Sprint 1). Status reflects the code, not the team's sprint history.
 
 | ID | Story | Points | Sprint | Status |
 |---|---|---|---|---|
@@ -10,15 +10,15 @@ Suggested points and sprint plan. Status reflects the code, not the team's sprin
 | US04 | Prevent double booking | 3 | 2 | Done |
 | US05 | Booking time rules | 2 | 2 | Done |
 | US06 | Daily limit for students | 3 | 2 | Done |
-| US07 | View daily schedule | 3 | 3 | Done |
+| US07 | View daily schedule | 3 | 2 | Done |
 | US08 | Cancel my booking | 3 | 3 | Done |
-| US09 | Block a slot | 3 | 3 | Done |
-| US10 | Admin cancels any booking | 2 | 4 | Done |
+| US09 | Block a slot | 3 | 2 | Done |
+| US10 | Admin cancels any booking | 2 | 3 | Done |
 | US11 | Reject past dates | 2 | 4 | To Do |
 | US12 | Log in | 8 | 4 | To Do |
-| US13 | Keep bookings after restart | 5 | 5 | To Do |
-| US14 | My bookings | 3 | 5 | To Do |
-| US15 | Show free slots | 3 | 5 | Done |
+| US13 | Keep bookings after restart | 5 | 4 | To Do |
+| US14 | My bookings | 3 | 3 | Done |
+| US15 | Show free slots | 3 | 4 | Done |
 
 ## US01 - Browse resources
 As a student, I want to see all rooms, lab PCs and hardware kits so that I know what I can book.
@@ -79,7 +79,7 @@ Acceptance criteria:
 ## US07 - View daily schedule
 As a user, I want to see the bookings of a day so that I can choose a free time.
 
-Points: 3 | Sprint: 3 | Status: Done
+Points: 3 | Sprint: 2 | Status: Done
 
 Acceptance criteria:
 - Changing the date shows that day's bookings sorted by time
@@ -99,7 +99,7 @@ Acceptance criteria:
 ## US09 - Block a slot
 As a lab admin, I want to block a slot so that lectures and maintenance are protected.
 
-Points: 3 | Sprint: 3 | Status: Done
+Points: 3 | Sprint: 2 | Status: Done
 
 Acceptance criteria:
 - Only a Lab Admin can block a slot
@@ -109,7 +109,7 @@ Acceptance criteria:
 ## US10 - Admin cancels any booking
 As a lab admin, I want to cancel any booking or block so that I can resolve problems.
 
-Points: 2 | Sprint: 4 | Status: Done
+Points: 2 | Sprint: 3 | Status: Done
 
 Acceptance criteria:
 - A Lab Admin can cancel any entry
@@ -137,7 +137,7 @@ Acceptance criteria:
 ## US13 - Keep bookings after restart
 As a user, I want bookings saved so that they are not lost when the server restarts.
 
-Points: 5 | Sprint: 5 | Status: To Do
+Points: 5 | Sprint: 4 | Status: To Do
 
 Acceptance criteria:
 - Bookings are stored in a database
@@ -146,7 +146,7 @@ Acceptance criteria:
 ## US14 - My bookings
 As a student, I want a list of my own bookings so that I can keep track of them.
 
-Points: 3 | Sprint: 5 | Status: To Do
+Points: 3 | Sprint: 3 | Status: Done
 
 Acceptance criteria:
 - The list shows only my upcoming bookings
@@ -155,7 +155,7 @@ Acceptance criteria:
 ## US15 - Show free slots
 As a student, I want to see the free hours of a resource so that I do not have to guess.
 
-Points: 3 | Sprint: 5 | Status: Done
+Points: 3 | Sprint: 4 | Status: Done
 
 Acceptance criteria:
 - For a chosen resource and date, each hour shows free, booked or blocked

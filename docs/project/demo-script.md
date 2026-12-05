@@ -2,14 +2,13 @@
 
 Everyone must speak. Put a name next to each part.
 
-| Time | Part | What to show | Speaker |
-|---|---|---|---|
-| 1 min | Problem and vision | `docs/project/vision.md` | |
-| 2 min | Agile process | Jira board, sprints, burndown, retros, role rotation | |
-| 3 min | Live demo | Steps below | |
-| 2 min | Quality | `pytest`, `behave`, Definition of Done | |
-| 1 min | CI and Docker | Pull request checks, `Dockerfile` | |
-| 1 min | Feedback and next steps | `feedback.md`, open stories | |
+| Minutes | Content | Speaker |
+|---|---|---|
+| 0-1 | Problem, users and product vision | PO: |
+| 1-6 | Live demo following one user journey (no slides) | |
+| 6-8 | Engineering: CI run, tests, one Gherkin scenario passing | |
+| 8-10 | Jira board, velocity/burndown, what feedback changed, top retro lesson | SM: |
+| 10-15 | Questions to any member | everyone |
 
 ## Live demo steps
 Start the app with `python src/app.py` and pick a future date.
@@ -19,7 +18,7 @@ Start the app with `python src/app.py` and pick a future date.
 3. Book the same slot again: rejected (time conflict).
 4. Book 2 more hours as the same student: rejected (daily limit).
 5. Switch to Lab Admin, tick "Block slot" and block a free time.
-6. Cancel a booking.
+6. Open "My bookings" and cancel a booking.
 
 ## Likely questions
 - **Is there a login?** No. The app trusts the chosen name and role. It is story US12.
