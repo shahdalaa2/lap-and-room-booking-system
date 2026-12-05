@@ -1,0 +1,82 @@
+﻿Issue Type,Summary,Description,Story Points
+Story,US01 Browse resources,"As a student, I want to see all rooms, lab PCs and hardware kits so that I know what I can book.
+
+Acceptance criteria:
+- The list shows name, category, location and details of every resource
+- The list loads when the page opens",2
+Story,US02 Filter by category,"As a student, I want to filter resources by category so that I find what I need quickly.
+
+Acceptance criteria:
+- I can choose All, Room, Lab PC or Hardware Kit
+- Only resources of the chosen category are shown",1
+Story,US03 Book a resource,"As a student, I want to book a resource for a date and time so that it is reserved for me.
+
+Acceptance criteria:
+- I choose a resource, date, start hour, duration and purpose
+- A valid booking shows a confirmation and appears in the schedule
+- A missing name or date is not submitted",5
+Story,US04 Prevent double booking,"As a student, I want overlapping bookings rejected so that two people never get the same resource.
+
+Acceptance criteria:
+- An overlapping booking on the same resource and date is rejected with a clear message
+- Back-to-back bookings are accepted",3
+Story,US05 Booking time rules,"As a lab admin, I want bookings limited to opening hours and short slots so that resources are used properly.
+
+Acceptance criteria:
+- A booking lasts 1 or 2 hours
+- Bookings outside 08:00-20:00 are rejected with a message",2
+Story,US06 Daily limit for students,"As a student, I want a 2-hour daily limit so that everyone gets a fair share.
+
+Acceptance criteria:
+- A student cannot book more than 2 hours in one day
+- The limit applies across all resources and resets each day
+- TAs are not limited",3
+Story,US07 View daily schedule,"As a user, I want to see the bookings of a day so that I can choose a free time.
+
+Acceptance criteria:
+- Changing the date shows that day's bookings sorted by time
+- Each entry shows time, resource, person and purpose
+- An empty day says there are no bookings",3
+Story,US08 Cancel my booking,"As a student, I want to cancel my booking so that others can use the slot.
+
+Acceptance criteria:
+- The system asks for confirmation
+- I cannot cancel another person's booking
+- The cancelled slot can be booked again",3
+Story,US09 Block a slot,"As a lab admin, I want to block a slot so that lectures and maintenance are protected.
+
+Acceptance criteria:
+- Only a Lab Admin can block a slot
+- A blocked slot is marked in the schedule and cannot be booked
+- A slot that is already booked cannot be blocked",3
+Story,US10 Admin cancels any booking,"As a lab admin, I want to cancel any booking or block so that I can resolve problems.
+
+Acceptance criteria:
+- A Lab Admin can cancel any entry
+- The schedule updates after cancelling",2
+Story,US11 Reject past dates,"As a user, I want past dates rejected so that I do not book a time that has passed.
+
+Acceptance criteria:
+- A booking or block in the past is rejected with a message
+- Today's future hours are still accepted",2
+Story,US12 Log in,"As a user, I want to log in so that nobody can act in my name or role.
+
+Acceptance criteria:
+- Valid credentials sign me in; invalid ones show an error
+- The server takes name and role from my account, not from the browser
+- Booking requires login",8
+Story,US13 Keep bookings after restart,"As a user, I want bookings saved so that they are not lost when the server restarts.
+
+Acceptance criteria:
+- Bookings are stored in a database
+- They are still listed after a restart",5
+Story,US14 My bookings,"As a student, I want a list of my own bookings so that I can keep track of them.
+
+Acceptance criteria:
+- The list shows only my upcoming bookings
+- I can cancel from the list",3
+Story,US15 Show free slots,"As a student, I want to see the free hours of a resource so that I do not have to guess.
+
+Acceptance criteria:
+- For a chosen resource and date, each hour shows free, booked or blocked
+- The view updates after booking or cancelling",3
