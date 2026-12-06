@@ -222,3 +222,18 @@ def test_block_slot_rejects_short_duration_and_outside_operating_hours(service):
 
     blocked = service.block_slot("R1", "Admin", "Lab Admin", DATE, 9, 3)
     assert blocked is not None
+
+# --- US11: Reject past time slots ---
+
+def test_booking_in_past_is_rejected(service):
+    with pytest.raises(ValueError, match="past"):
+        service.create_booking(
+            "R1", "Ali", "Student", "2000-01-01", 10, 1
+        )
+
+
+def test_blocking_in_past_is_rejected(service):
+    with pytest.raises(ValueError, match="past"):
+        service.block_slot(
+            "R1", "Admin", "Lab Admin", "2000-01-01", 10, 1
+        )
