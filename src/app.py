@@ -1,14 +1,15 @@
 import os
-from datetime import date as today_date
+from datetime import date as today_date, timedelta
 
 from flask import Flask, render_template, request, jsonify
 from booking_service import BookingService
 
 app = Flask(__name__)
 service = BookingService()
+demo_date = (today_date.today() + timedelta(days=1)).isoformat()
 
-service.create_booking("R1", "Test Student", "Student", "2026-12-04", 9, 1, "Agile Sprint Planning")
-service.block_slot("PC1", "Test Admin", "Lab Admin", "2026-12-04", 12, 2, "SET 312 Lab Lecture")
+service.create_booking("R1", "Test Student", "Student", demo_date, 9, 1, "Agile Sprint Planning")
+service.block_slot("PC1", "Test Admin", "Lab Admin", demo_date, 12, 2, "SET 312 Lab Lecture")
 
 
 @app.route("/")
