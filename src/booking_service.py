@@ -1,3 +1,4 @@
+from datetime import datetime
 from dataclasses import dataclass, asdict
 from typing import List, Dict, Optional
 
@@ -71,6 +72,14 @@ class BookingService:
             )
         )
 
+    @staticmethod
+    def _validate_future_slot(date: str, start_hour: int) -> None:
+        slot_start = datetime.fromisoformat(date).replace(
+            hour=start_hour
+        )
+        if slot_start < datetime.now():
+            raise ValueError("Cannot select a past time slot.")
+
     def create_booking(
         self,
         resource_id: str,
@@ -92,6 +101,8 @@ class BookingService:
 
         if start_hour < 8 or (start_hour + duration) > 20:
             raise ValueError("Bookings are allowed between 08:00 and 20:00 only.")
+
+        self._validate_future_slot(date, start_hour)
 
         if self._has_overlap(resource_id, date, start_hour, duration):
             raise ValueError("Time slot conflict: resource is already booked or blocked.")
@@ -135,6 +146,8 @@ class BookingService:
 
         if not any(r.id == resource_id for r in self.resources):
             raise ValueError("Resource not found.")
+
+        self._validate_future_slot(date, start_hour)
 
         if self._has_overlap(resource_id, date, start_hour, duration):
             raise ValueError("Cannot block slot: resource already has an active booking or block.")

@@ -2,8 +2,9 @@ import pytest
 
 import app as app_module
 from booking_service import BookingService
+from datetime import date, timedelta
 
-DATE = "2026-12-10"
+DATE = (date.today() + timedelta(days=1)).isoformat()
 
 
 @pytest.fixture

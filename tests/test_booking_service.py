@@ -1,8 +1,19 @@
+from datetime import datetime
+from unittest.mock import patch
+
 import pytest
 
 from booking_service import BookingService
 
 DATE = "2026-12-10"
+
+
+@pytest.fixture(autouse=True)
+def fixed_clock():
+    with patch("booking_service.datetime") as mock_datetime:
+        mock_datetime.now.return_value = datetime(2026, 12, 6, 12)
+        mock_datetime.fromisoformat.side_effect = datetime.fromisoformat
+        yield
 
 
 @pytest.fixture
@@ -166,9 +177,16 @@ def test_user_sees_only_their_own_bookings(service):
 
 
 def test_my_bookings_skips_past_ones_and_sorts_by_time(service):
-    service.create_booking("R1", "Ali", "Student", "2026-12-12", 9, 1)
-    service.create_booking("R1", "Ali", "Student", "2026-12-01", 9, 1)
-    service.create_booking("R1", "Ali", "Student", DATE, 14, 1)
+    with patch("booking_service.datetime") as mock_datetime:
+        from datetime import datetime
+
+        mock_datetime.now.return_value = datetime(2026, 11, 30)
+        mock_datetime.fromisoformat.side_effect = datetime.fromisoformat
+
+        service.create_booking("R1", "Ali", "Student", "2026-12-12", 9, 1)
+        service.create_booking("R1", "Ali", "Student", "2026-12-01", 9, 1)
+        service.create_booking("R1", "Ali", "Student", DATE, 14, 1)
+
     mine = service.list_user_bookings("Ali", from_date=DATE)
     assert [b["date"] for b in mine] == [DATE, "2026-12-12"]
 
@@ -225,6 +243,7 @@ def test_block_slot_rejects_short_duration_and_outside_operating_hours(service):
 
 # --- US11: Reject past time slots ---
 
+
 def test_booking_in_past_is_rejected(service):
     with pytest.raises(ValueError, match="past"):
         service.create_booking(
@@ -237,3 +256,27 @@ def test_blocking_in_past_is_rejected(service):
         service.block_slot(
             "R1", "Admin", "Lab Admin", "2000-01-01", 10, 1
         )
+
+
+@pytest.mark.parametrize("operation", ["booking", "block"])
+@pytest.mark.parametrize("hour, rejected", [(9, True), (15, False)])
+def test_today_time_slots(service, operation, hour, rejected):
+    from datetime import datetime
+
+    with patch("booking_service.datetime") as mock_datetime:
+        mock_datetime.now.return_value = datetime(2026, 12, 6, 12)
+        mock_datetime.fromisoformat.side_effect = datetime.fromisoformat
+
+        if operation == "booking":
+            action = service.create_booking
+            role = "Student"
+        else:
+            action = service.block_slot
+            role = "Lab Admin"
+
+        if rejected:
+            with pytest.raises(ValueError, match="past"):
+                action("R1", "Ali", role, "2026-12-06", hour, 1)
+        else:
+            result = action("R1", "Ali", role, "2026-12-06", hour, 1)
+            assert result.start_hour == hour

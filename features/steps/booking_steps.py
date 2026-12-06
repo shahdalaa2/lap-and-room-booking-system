@@ -1,3 +1,4 @@
+from datetime import date, timedelta
 from behave import given, when, then
 
 from booking_service import BookingService
@@ -17,9 +18,9 @@ def step_system_running(context):
     context.service = BookingService()
 
 
-@given('the date is "{date}"')
-def step_set_date(context, date):
-    context.date = date
+@given("the date is tomorrow")
+def step_set_date(context):
+    context.date = (date.today() + timedelta(days=1)).isoformat()
 
 
 @given('"{user}" with role "{role}" has booked "{resource}" at {start:d} for {duration:d} hour')

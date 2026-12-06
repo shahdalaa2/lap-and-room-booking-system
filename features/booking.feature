@@ -5,7 +5,7 @@ Feature: Booking lab and room resources
 
   Background:
     Given the booking system is running
-    And the date is "2026-12-10"
+    And the date is tomorrow
 
   Scenario: Student books a free room
     When "Ali" with role "Student" books "R1" at 10 for 1 hour
