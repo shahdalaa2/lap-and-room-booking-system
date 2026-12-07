@@ -10,4 +10,5 @@ COPY src/ .
 EXPOSE 5000
 
 # One worker: bookings are kept in memory, so extra processes would not share them.
-CMD ["gunicorn", "--workers", "1", "--bind", "0.0.0.0:5000", "app:app"]
+# Hosts such as Render pass the port in $PORT; locally it falls back to 5000.
+CMD ["sh", "-c", "gunicorn --workers 1 --bind 0.0.0.0:${PORT:-5000} app:app"]

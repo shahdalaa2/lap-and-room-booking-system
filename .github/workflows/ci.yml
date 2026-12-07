@@ -27,8 +27,8 @@ jobs:
       - name: Lint
         run: flake8 src tests features
 
-      - name: Run unit tests
-        run: pytest
+      - name: Run unit tests with coverage (must stay at 80% or more)
+        run: pytest --cov=src --cov-report=term-missing --cov-fail-under=80
 
       - name: Run BDD scenarios
         run: behave
