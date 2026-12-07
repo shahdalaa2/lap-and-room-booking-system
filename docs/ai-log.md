@@ -15,7 +15,7 @@ This log records where we used AI tools in the project, what we used them for, a
 |---|---|---|---|---|---|
 | Sprints 1-3 | Bilal Waleed | AI coding assistant | Help with the booking features, the UI and their tests (PR #2) | Kept code only after it matched the backlog's acceptance criteria | pytest, behave, CI, manual test in browser |
 | Sprint 4 | Bilal Waleed | AI coding assistant | Coverage gate in CI, Given-When-Then wording for the backlog, deployment config for Render | Kept the CI gate and `render.yaml`; checked each criterion against the code's real messages and rules | CI, flake8, pytest with coverage, behave |
-
+| Sprints 2-4 | Shahd Alaa | AI assistant | Drafting and refining sprint coordination, user stories, and documentation guidance | Kept suggestions adapted to our repo structure, sprint backlog, and team workflow | Manual review against project requirements, Jira board, and GitHub checks |
 ## Adding your entry
 Each member adds a row for any part of their work where they used AI: the date or sprint, your name, the tool, what you asked for, what you kept or changed, and how you checked it. If you did not use AI for your part, add a row saying so.
 
