@@ -35,9 +35,9 @@ docker run -p 5000:5000 booking-system
 ```
 
 ## Deployment
-Live URL: **http://169.58.254.33:8095**
+Live URL: **https://booking.elkyoubi.com**
 
-The app runs on a Linux server (Ubuntu) with gunicorn from `~/apps/booking`, in its own Python environment. It starts again on its own after a server restart (`@reboot` cron entry).
+The app runs on a Linux server (Ubuntu) with gunicorn on port 8095 from `~/apps/booking`, in its own Python environment. It starts again on its own after a server restart (`@reboot` cron entry). Cloudflare serves the domain over HTTPS and forwards requests to port 8095.
 
 Deploy the latest `main`:
 ```
