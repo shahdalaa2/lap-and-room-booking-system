@@ -1,18 +1,19 @@
 # Sprint 1 Review
 
 ## Sprint Goal
-Enable users to browse available resources, filter by category, and make their first booking.
+A user can see the resources and make a first booking, with CI checking every pull request.
 
-- Planned dates: 7-14 December 2026 (Jira schedule).
-- Actual review date, stand-up attendance, and TA demonstration: not confirmed.
+- Dates: started and closed in Jira on 7 December 2026 (planned until 14 December).
+- Stand-ups: async updates on WhatsApp/Discord instead of formal scheduled calls.
+- TA demonstration: no live demo shown to the TA at the end of Sprint 1.
 
 ## Completed User Stories
 
 | Story | Description | Story Points | Jira Status | PO Acceptance |
 |---|---|---:|---|---|
-| US01 | Browse resources | 2 | Done | Not confirmed |
-| US02 | Filter by category | 1 | Done | Not confirmed |
-| US03 | Book a resource | 5 | Done | Not confirmed |
+| US01 | Browse resources | 2 | Done | Accepted |
+| US02 | Filter by category | 1 | Done | Accepted |
+| US03 | Book a resource | 5 | Done | Accepted |
 
 ## Sprint Results
 - Completed stories: 3/3

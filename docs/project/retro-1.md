@@ -1,7 +1,5 @@
 # Sprint 1 Retrospective
 
-The following improvement proposals are for team confirmation.
-
 ## Start
 - Update Jira story statuses regularly.
 - Record blockers during stand-ups.
