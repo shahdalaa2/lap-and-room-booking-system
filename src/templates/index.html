@@ -168,7 +168,8 @@
           slot.type = "button";
           slot.title = `${name}, ${hour(h)}: ${state}` + (b ? ` (${b.user_name})` : "");
           slot.setAttribute("aria-label", slot.title);
-          if (b) slot.disabled = true;
+          if (b) slot.onclick = () => showMessage(`Slot already ${state} (${b.user_name}, ${hour(b.start_hour)} - ${hour(b.start_hour + b.duration)})`, false);
+
           else slot.onclick = () => pick(id, h);
           cells.push(slot);
         }
