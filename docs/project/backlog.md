@@ -1,6 +1,6 @@
 # Product Backlog
 
-Suggested points and sprint plan (Sprint 0 is setup, so stories start in Sprint 1). Status reflects the code, not the team's sprint history. Acceptance criteria use Given-When-Then.
+Suggested points and sprint plan (Sprint 0 is setup, so stories start in Sprint 1). US12 and US13 were moved back to the backlog to wait for user feedback. Status reflects the code, not the team's sprint history. Acceptance criteria use Given-When-Then.
 
 | ID | Story | Points | Sprint | Status |
 |---|---|---|---|---|
@@ -15,8 +15,8 @@ Suggested points and sprint plan (Sprint 0 is setup, so stories start in Sprint 
 | US09 | Block a slot | 3 | 2 | Done |
 | US10 | Admin cancels any booking | 2 | 3 | Done |
 | US11 | Reject past dates | 2 | 4 | Done |
-| US12 | Log in | 8 | 4 | To Do |
-| US13 | Keep bookings after restart | 5 | 4 | To Do |
+| US12 | Log in | 8 | Backlog | To Do |
+| US13 | Keep bookings after restart | 5 | Backlog | To Do |
 | US14 | My bookings | 3 | 3 | Done |
 | US15 | Show free slots | 3 | 4 | Done |
 
@@ -202,7 +202,7 @@ Scenario 2:
 ## US12 - Log in
 As a user, I want to log in so that nobody can act in my name or role.
 
-Points: 8 | Sprint: 4 | Status: To Do
+Points: 8 | Sprint: Backlog | Status: To Do
 
 Acceptance criteria:
 Scenario 1:
@@ -228,7 +228,7 @@ Scenario 4:
 ## US13 - Keep bookings after restart
 As a user, I want bookings saved so that they are not lost when the server restarts.
 
-Points: 5 | Sprint: 4 | Status: To Do
+Points: 5 | Sprint: Backlog | Status: To Do
 
 Acceptance criteria:
 - Given I made a booking
