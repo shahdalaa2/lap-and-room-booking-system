@@ -6,7 +6,7 @@ Ask each user to: browse resources, make a booking, try to book the same slot ag
 
 | # | User (name / role) | Date | What worked | What was hard or missing | Backlog change |
 |---|---|---|---|---|---|
-| 1 | | | | | |
+| 1 | Pierre (User) | 2026-12-08 | Browsing rooms and booking a slot worked smoothly | Error message when booking an already taken slot could be clearer | Add clearer error message on duplicate slot booking |
 | 2 | | | | | |
 | 3 | | | | | |
 
