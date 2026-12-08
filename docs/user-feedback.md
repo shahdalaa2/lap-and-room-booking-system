@@ -9,8 +9,8 @@
 
 ### Reviewer 2 – Added by Bilal Waleed
 * **Date:** 2026-12-09
-* **Tester:** External Peer User
+* **Tester:** Engineering student (peer tester)
 * **Summary:** Tested the lab and room booking workflow; creating and viewing bookings works smoothly, though the user experience can be improved with clearer booking status labels and conflict alerts.
 * **Suggestions / Improvements:**
-  * Display clear visual status badges (e.g., Confirmed, Pending, Canceled) for each reservation in the user dashboard.
+  * Display clear visual status badges (e.g., Confirmed, Cancelled) for each reservation in the user dashboard.
   * Show an immediate warning message when a user selects a time slot that is already booked or unavailable.
