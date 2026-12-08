@@ -1,7 +1,5 @@
 # Sprint 0 Retrospective
 
-The following improvement points are proposed based on the Sprint 0 setup outcomes and should be confirmed by the team.
-
 ## Start
 - Hold regular short stand-ups (at least three per week) and record progress and blockers.
 - Assign each Jira story to its responsible team member and keep its status up to date.
