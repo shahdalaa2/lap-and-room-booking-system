@@ -19,6 +19,8 @@ Suggested points and sprint plan (Sprint 0 is setup, so stories start in Sprint 
 | US13 | Keep bookings after restart | 5 | Backlog | To Do |
 | US14 | My bookings | 3 | 3 | Done |
 | US15 | Show free slots | 3 | 4 | Done |
+| SCRUM-33 | Reservation status badges (from user feedback) | - | 4 | To Do |
+| SCRUM-34 | Clear warning on taken slots (from user feedback) | - | 4 | To Do |
 
 ## US01 - Browse resources
 As a student, I want to see all rooms, lab PCs and hardware kits so that I know what I can book.
@@ -266,3 +268,39 @@ Scenario 2:
 - Given I am looking at the availability
 - When I book or cancel a slot
 - Then the view updates
+
+## SCRUM-33 - Reservation status badges
+From user feedback (see `feedback.md`). Epic: Manage my bookings.
+
+As a user, I want to see a clear status badge on each reservation in my dashboard so that I can understand its state at a glance.
+
+Points: - | Sprint: 4 | Status: To Do
+
+Acceptance criteria:
+Scenario 1:
+- Given I have reservations in my dashboard
+- When the dashboard loads
+- Then each reservation shows a status badge that matches its current state
+
+Scenario 2:
+- Given I cancel or change a reservation
+- When the action completes
+- Then the badge updates to match
+
+## SCRUM-34 - Clear warning on taken slots
+From user feedback (see `feedback.md`). Epic: Book a resource.
+
+As a user, I want a clear warning when I pick or book a time that is already taken so that I know why and can choose another slot.
+
+Points: - | Sprint: 4 | Status: To Do
+
+Acceptance criteria:
+Scenario 1:
+- Given a time slot is already booked or blocked
+- When I try to select or book it
+- Then I see a clear warning and the booking is not made
+
+Scenario 2:
+- Given I saw the warning
+- When I choose a free slot instead
+- Then I can book it without typing my details again
