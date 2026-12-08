@@ -11,5 +11,5 @@ Ask each user to: browse resources, make a booking, try to book the same slot ag
 | 3 | Bilal Waleed (Engineering Student) | 2026-12-09 | Creating and viewing bookings works smoothly | Clearer booking status labels and immediate conflict warnings are needed | Add booking status badges and instant conflict warning on unavailable slots |
 
 ## Changes made because of feedback
-- **Sprint 4 User Story 1:** Show clear visual status badges (e.g., Confirmed, Cancelled) for each reservation in the user dashboard.
-- **Sprint 4 User Story 2:** Display an immediate warning / clearer error message when a user selects an already booked or unavailable time slot.
+* **SCRUM-33 (`SCRUM Sprint 4`) — Status Badges:** Show clear visual status badges (e.g., Confirmed, Cancelled) for each reservation in the user dashboard.
+* **SCRUM-34 (`SCRUM Sprint 4`) — Slot Conflict Warning:** Display an immediate warning / clearer error message when a user selects an already booked or unavailable time slot.
