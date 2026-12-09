@@ -23,3 +23,4 @@ Each member adds a row for any part of their work where they used AI: the date o
 ## What we learned
 - AI suggestions were a starting point; every rule had to be checked against the backlog's acceptance criteria.
 - Tests caught mistakes quickly, so we asked for tests before trusting any suggested code.
+| Sprint 4 | Youstina Nady | AI coding assistant | Implement conflict alert when clicking booked/blocked slots (SCRUM-34) and review slot/booking logic | Added conflict alert handling in index.html for booked/blocked slots | Ran 55 pytest checks, verified CI status, and merged PR #24 |
