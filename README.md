@@ -10,7 +10,7 @@ The four MVP epics in Jira, with their stories:
 
 - **Browse resources and availability:** see all rooms, lab PCs and kits (US01), filter by category (US02), view the daily schedule (US07) and the free slots (US15).
 - **Book a resource:** book a free slot of 1 or 2 hours (US03). The app rejects double bookings (US04), times outside 08:00-20:00 (US05), more than 2 hours a day for a student (US06) and past times (US11). Clicking a taken slot shows who booked it and when (SCRUM-34, from user feedback).
-- **Manage my bookings:** see my upcoming bookings (US14) and cancel one (US08).
+- **Manage my bookings:** see my upcoming bookings (US14) and cancel one (US08). Each booking shows a Booked or Blocked status badge (SCRUM-33, from user feedback).
 - **Admin controls:** a Lab Admin can block a slot for lectures or maintenance (US09) and cancel any booking (US10).
 
 Not built yet (in the backlog): log in (US12) and saving bookings after a restart (US13).

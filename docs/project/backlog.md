@@ -19,8 +19,8 @@ Suggested points and sprint plan (Sprint 0 is setup, so stories start in Sprint 
 | US13 | Keep bookings after restart | 5 | Backlog | To Do |
 | US14 | My bookings | 3 | 3 | Done |
 | US15 | Show free slots | 3 | 4 | Done |
-| SCRUM-33 | Reservation status badges (from user feedback) | - | 4 | To Do |
-| SCRUM-34 | Clear warning on taken slots (from user feedback) | - | 4 | To Do |
+| SCRUM-33 | Reservation status badges (from user feedback) | - | 4 | Done |
+| SCRUM-34 | Clear warning on taken slots (from user feedback) | - | 4 | Done |
 
 ## US01 - Browse resources
 As a student, I want to see all rooms, lab PCs and hardware kits so that I know what I can book.
@@ -274,7 +274,7 @@ From user feedback (see `feedback.md`). Epic: Manage my bookings.
 
 As a user, I want to see a clear status badge on each reservation in my dashboard so that I can understand its state at a glance.
 
-Points: - | Sprint: 4 | Status: To Do
+Points: - | Sprint: 4 | Status: Done
 
 Acceptance criteria:
 Scenario 1:
@@ -292,7 +292,7 @@ From user feedback (see `feedback.md`). Epic: Book a resource.
 
 As a user, I want a clear warning when I pick or book a time that is already taken so that I know why and can choose another slot.
 
-Points: - | Sprint: 4 | Status: To Do
+Points: - | Sprint: 4 | Status: Done
 
 Acceptance criteria:
 Scenario 1:

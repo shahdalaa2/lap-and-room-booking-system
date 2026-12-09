@@ -10,8 +10,8 @@
 - [x] Every member has a merged pull request with tests ([team-tasks.md](team-tasks.md))
 
 ## Code (Sprint 4)
-- [ ] SCRUM-33 status badges (Reem)
-- [ ] SCRUM-34 clear warning on taken slots (Youstina)
+- [x] SCRUM-33 status badges (Reem)
+- [x] SCRUM-34 clear warning on taken slots (Youstina)
 
 ## Jira
 - [x] 4 Epics created and stories linked (SCRUM-35 to SCRUM-38)
