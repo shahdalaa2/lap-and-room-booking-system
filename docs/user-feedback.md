@@ -1,15 +1,15 @@
-### Reviewer 1 – Added by Reem Taher
-* **Date:** 2026-12-08
-* **Tester:** External Peer User
-* **Summary:** Tested the lab and room booking system; the interface is simple and easy to navigate, though it could use clearer confirmation and filtering options.
-* **Suggestions / Improvements:**
-  * Add a confirmation popup/message before canceling an existing booking to prevent accidental cancellations.
-  * Add a quick filter or search bar to view available rooms/labs by date and time easily.
+# User Feedback
 
-### Reviewer 2 – Added by Bilal Waleed
-* **Date:** 2026-12-09
-* **Tester:** Engineering student (peer tester)
-* **Summary:** Tested the lab and room booking workflow; creating and viewing bookings works smoothly, though the user experience can be improved with clearer booking status labels and conflict alerts.
-* **Suggestions / Improvements:**
-  * Display clear visual status badges (e.g., Confirmed, Cancelled) for each reservation in the user dashboard.
-  * Show an immediate warning message when a user selects a time slot that is already booked or unavailable.
+Collect feedback from at least 3 real users. Do not fill this in on their behalf.
+
+Ask each user to: browse resources, make a booking, try to book the same slot again, and cancel it.
+
+| # | User (name / role) | Date | What worked | What was hard or missing | Backlog change |
+|---|---|---|---|---|---|
+| 1 | Pierre (User) | 2026-12-08 | Browsing rooms and booking a slot worked smoothly | Error message when booking an already taken slot could be clearer | Add clearer error message on duplicate slot booking |
+| 2 | Catherine ehab (External Peer User - Student) | 2026-12-08 | Browsing resources and creating/cancelling a booking worked smoothly | Needed a confirmation prompt before cancelling a booking, and filtering resources by date and hour. | Add clear visual status badges (Booked / Blocked) across the interface |
+| 3 | Ahmed alaa (Engineering Student) | 2026-12-09 | Creating and viewing bookings works smoothly | Clearer booking status labels and immediate conflict warnings are needed | Add booking status badges and instant conflict warning on unavailable slots |
+
+## Changes made because of feedback
+* **SCRUM-33 (`SCRUM Sprint 4`) — Status Badges:** Show clear visual status badges (`Booked` and `Blocked`) for reservations and slots in the interface.
+* **SCRUM-34 (`SCRUM Sprint 4`) — Slot Conflict Warning:** Display an immediate warning / clearer error message when a user selects an already booked or unavailable time slot.
