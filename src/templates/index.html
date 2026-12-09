@@ -75,7 +75,7 @@
     <section>
       <h2>Schedule for the selected date</h2>
       <div class="scroll"><table>
-        <thead><tr><th>Time</th><th>Resource</th><th>Booked by</th><th>Purpose</th><th></th></tr></thead>
+        <thead><tr><th>Time</th><th>Resource</th><th>Booked by</th><th>Purpose</th><th>Status</th><th></th></tr></thead>
         <tbody id="bookings"></tbody>
       </table></div>
     </section>
@@ -186,9 +186,11 @@
         const tr = row([
           hour(b.start_hour) + " - " + hour(b.start_hour + b.duration),
           names[b.resource_id] || b.resource_id,
-          b.user_name + (b.is_blocked ? " (blocked)" : ""),
+          b.user_name,
           b.purpose,
         ]);
+        const badge = el("span", "badge " + (b.is_blocked ? "blocked" : "booked"), b.is_blocked ? "Blocked" : "Booked");
+        tr.insertCell().appendChild(badge);
         const button = el("button", "ghost", "Cancel");
         button.onclick = () => cancelBooking(b.id);
         tr.insertCell().appendChild(button);
