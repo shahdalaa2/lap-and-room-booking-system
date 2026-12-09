@@ -24,7 +24,7 @@
     <section>
       <h2>Upcoming</h2>
       <div class="scroll"><table>
-        <thead><tr><th>Date</th><th>Time</th><th>Resource</th><th>Purpose</th><th></th></tr></thead>
+        <thead><tr><th>Date</th><th>Time</th><th>Resource</th><th>Purpose</th><th>Status</th><th></th></tr></thead>
         <tbody id="bookings"></tbody>
       </table></div>
     </section>
@@ -73,6 +73,10 @@
           names[b.resource_id] || b.resource_id,
           b.purpose,
         ]);
+        const badge = document.createElement("span");
+        badge.className = "badge " + (b.is_blocked ? "blocked" : "booked");
+        badge.textContent = b.is_blocked ? "Blocked" : "Booked";
+        tr.insertCell().appendChild(badge);
         const button = document.createElement("button");
         button.className = "ghost";
         button.textContent = "Cancel";
